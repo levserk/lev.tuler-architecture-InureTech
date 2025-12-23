@@ -1,0 +1,54 @@
+"""
+API сервиса управления клиентскими данными (client-info).
+Схема эквивалентна REST:
+GET /clients/{id}
+GET /clients/{id}/documents
+GET /clients/{id}/relatives
+"""
+schema {
+  query: Query
+}
+
+type Query {
+  """
+  Эквивалент GET /clients/{id}
+  """
+  client(id: ID!): Client
+
+  """
+  (Опционально) Удобный alias для частых сценариев, когда нужен клиент + конкретные связанные данные.
+  Можно не добавлять, если хотите минимально.
+  """
+  clients(ids: [ID!]!): [Client!]!
+}
+
+type Client {
+  id: ID!
+  name: String
+  age: Int
+
+  """
+  Эквивалент GET /clients/{id}/documents
+  """
+  documents: [Document!]!
+
+  """
+  Эквивалент GET /clients/{id}/relatives
+  """
+  relatives: [Relative!]!
+}
+
+type Document {
+  id: ID!
+  type: String
+  number: String
+  issueDate: String
+  expiryDate: String
+}
+
+type Relative {
+  id: ID!
+  relationType: String
+  name: String
+  age: Int
+}
